@@ -34,3 +34,18 @@ def find_object(checkpoint_path, frames, noun):
 ```
 
 This repository contains the memory, retrieval code and optional image encoder. The tests use synthetic inputs. Reproducing the table also requires the original recordings, placement annotations, camera geometry and fold-specific ranking weights, which are excluded here.
+
+## Calibrating the ranker
+
+Install SciPy with `python -m pip install scipy` to use [calibration.py](calibration.py). For each recording, assemble one example per eligible first query with a two-column matrix of name logits and ages, plus a Boolean mask of nearby candidates. Fit with `weights = fit(recordings, held_out)` and use `bank.query(embedding, weights=weights)` on the held-out recording.
+
+The fit gives equal probability to nearby candidates within each query. Queries without a nearby candidate contribute no training signal. They remain in the evaluation denominator. The fixed score uses the default age penalty. The fitted score learns separate coefficients for logit and age.
+
+| Regions | Bits | Candidate available | Fixed score | Fitted score |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 8 | 228 | 32 | 41 |
+| 12 | 4 | 228 | 32 | 37 |
+| 22 | 8 | 259 | 35 | 41 |
+| 22 | 4 | 259 | 35 | 41 |
+
+All counts are out of 319 queries. The 22-region, 4-bit configuration gained four nearby top-ranked results and lost four others relative to the 12-region, 8-bit configuration.

@@ -22,4 +22,4 @@ python -m pip install -r requirements.txt
 python -m unittest -v
 ```
 
-[Usage and data requirements](EXAMPLES.md) · [Storage and ranking](memory.py) · [OWLv2 encoder](owlv2.py)
+[Usage and data requirements](EXAMPLES.md) · [Storage and ranking](memory.py) · [Ranker fitting](calibration.py) · [OWLv2 encoder](owlv2.py)
