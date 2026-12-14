@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+data/
+checkpoints/
+*.mp4
+*.npy
+*.npz
+.ruff_cache/
